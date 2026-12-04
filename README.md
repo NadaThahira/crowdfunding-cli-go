@@ -1,81 +1,38 @@
-# crowfunding_go
-Aplikasi ini merupakan platform yang menyediakan penggalangan dana, berdasarkan permintaan dan kebutuhan pelanggan. Aplikasi ini mencakup berbagai layanan, mulai dari penggalangan dana. Tujuannya adalah untuk menyederhanakan proses penggalangan dan mencari investor.
-## Installation
+# Crowdfunding CLI: Role-Based Fundraising Platform in Go
 
-Clone project ini
+A terminal-based crowdfunding simulation built in Go. The application supports role-based workflows for Project Owners and Investors, managing campaign lifecycles, fund contributions, and real-time progress tracking using in-memory static data structures and custom sorting/searching algorithms.
 
-```bash
-https://github.com/NadaThahira/Tubes-Alpro.git
-```
+## Features
 
-Menjalankan project
+### Role-Based Access
+- Interactive terminal login menu allowing users to switch between **Project Owner** (`Pemilik Proyek`) and **Investor** roles.
 
-```bash
-go run tubes.go
-## Fitur Utama
-```
-### 1. **Login Menu**
+### Project Owner (`Pemilik Proyek`)
+- **Campaign Management:** Create, edit, and delete fundraising campaigns with target amounts and categories.
+- **Progress Monitoring:** View all active campaigns sorted by campaign name, total funds raised, or investor count.
+- **Goal Tracking:** Filter and inspect campaigns that have successfully reached their funding targets.
 
-Pengguna dapat memilih peran:
+### Investor (`Investor`)
+- **Campaign Discovery:** Search available campaigns by exact name or filter by category.
+- **Fund Contribution:** Invest funds into selected campaigns and modify existing contribution amounts.
+- **Portfolio Overview:** Track funding progress across available campaigns.
 
-* **Pemilik Proyek**
-* **Investor**
+## Data Structures & Algorithms
 
-### 2. **Pemilik Proyek**
+The application operates entirely in memory without external database dependencies, demonstrating fundamental algorithmic implementations in Go:
 
-Sebagai pemilik proyek, pengguna dapat:
+- **Static Storage:** Uses a fixed-size array (`Proyek`) with a maximum capacity of `1,000` `Penggalangan` structs, storing campaign name, description, category, target amount, collected funds, and investor count.
 
-* Membuat proyek penggalangan dana.
-* Melihat semua proyek dan progresnya berdasarkan:
+| Operation | Algorithm | Target Field(s) | Time Complexity |
+| :--- | :--- | :--- | :--- |
+| **Sorting** | Insertion Sort | Campaign name, investor count | `O(n^2)` |
+| **Sorting** | Selection Sort | Total funds collected | `O(n^2)` |
+| **Searching** | Binary Search | Campaign name (on sorted records) | `O(log n)` |
+| **Searching** | Sequential Search | Campaign category | `O(n)` |
 
-  * Nama proyek
-  * Jumlah dana terkumpul
-  * Jumlah investor
-* Mengedit atau menghapus proyek.
-* Melihat proyek yang telah mencapai target dana.
+## CLI Preview
 
-### 3. **Investor**
-
-Sebagai investor, pengguna dapat:
-
-* Mencari proyek berdasarkan nama atau kategori.
-* Menambahkan dana ke proyek pilihan.
-* Mengubah nominal dana yang telah diinvestasikan.
-* Melihat progres proyek-proyek yang tersedia.
-
-### 4. **Sorting dan Searching**
-
-Aplikasi menggunakan:
-
-* **Insertion Sort** untuk pengurutan berdasarkan nama dan jumlah investor.
-* **Selection Sort** untuk pengurutan berdasarkan jumlah dana.
-* **Binary Search** untuk pencarian berdasarkan nama.
-* **Sequential Search** untuk pencarian berdasarkan kategori.
-
-## Struktur Data
-
-* Menggunakan array statis `Proyek` berisi maksimal 1000 entri `Penggalangan`.
-* Tipe data `Penggalangan` menyimpan informasi proyek:
-
-  * Nama, deskripsi, kategori
-  * Target dana, dana terkumpul, jumlah investor
-
-## Petunjuk Penggunaan
-
-1. Jalankan aplikasi dengan `go run tubes.go`
-2. Pilih peran: Pemilik Proyek atau Investor
-3. Gunakan menu interaktif untuk menavigasi dan mengelola data proyek
-
-## Catatan Teknis
-
-* Program ini bersifat **terminal-based**, tidak menggunakan database atau penyimpanan file.
-* Beberapa validasi input sederhana telah disediakan untuk menjaga integritas data.
-* Nilai input harus sesuai format (contoh: tanpa spasi untuk deskripsi atau kategori).
-* Program dapat dikembangkan lebih lanjut dengan integrasi database atau GUI.
-
-## Contoh Screenshot Menu (CLI)
-
-```
+```text
 ===========================
            LOGIN
 ---------------------------
@@ -85,3 +42,28 @@ Aplikasi menggunakan:
 ===========================
 Pilih (0/1/2)?
 ```
+
+## Prerequisites
+
+- [Go](https://go.dev/dl/) (version 1.18 or higher recommended)
+
+## Running Locally
+
+1. Clone the repository:
+   ```bash
+   git clone [https://github.com/NadaThahira/crowdfunding-cli-go.git](https://github.com/NadaThahira/crowdfunding-cli-go.git)
+   cd crowdfunding-cli-go
+   ```
+
+2. Run the application:
+   ```bash
+   go run tubes.go
+   ```
+
+3. Select a role (`1` for Project Owner or `2` for Investor) and follow the on-screen prompts.
+
+## Technical Notes & Limitations
+
+- **In-Memory Persistence:** All campaign and investment records reside in memory during runtime and reset when the program exits.
+- **Input Formatting:** Standard CLI token scanning requires single-token inputs without spaces for fields such as descriptions and categories (e.g., use underscores or hyphens like `Teknologi_Hijau`).
+- **Future Improvements:** Persist state to JSON/SQLite storage, support multi-word string inputs via buffered readers (`bufio`), and add unit tests for the sorting and searching modules.
